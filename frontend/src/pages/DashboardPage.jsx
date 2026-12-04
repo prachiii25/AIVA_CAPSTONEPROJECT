@@ -10,6 +10,7 @@ import FulfillmentQueue from '../components/FulfillmentQueue';
 import BottomNav from '../components/BottomNav';
 import NewCraftModal from '../components/NewCraftModal';
 import VirtualStudioModal from '../components/VirtualStudioModal';
+import AskAivaModal from '../components/AskAivaModal';
 import StarredProductsModal from '../components/StarredProductsModal';
 import CustomerInboxModal from '../components/CustomerInboxModal';
 import EditProfileModal from '../components/EditProfileModal';
@@ -42,6 +43,7 @@ export default function DashboardPage({ user }) {
   // Modal display states
   const [isNewCraftModalOpen, setIsNewCraftModalOpen] = useState(false);
   const [isVirtualStudioOpen, setIsVirtualStudioOpen] = useState(false);
+  const [isAskAivaOpen, setIsAskAivaOpen] = useState(false);
   const [isStarredModalOpen, setIsStarredModalOpen] = useState(false);
   const [isCustomerInboxOpen, setIsCustomerInboxOpen] = useState(false);
   const [inboxSeen, setInboxSeen] = useState(() =>
@@ -475,8 +477,8 @@ export default function DashboardPage({ user }) {
     }
   };
 
-  // Handler for forecasting raw materials (placeholder for future AI Assistant)
-  const handleForecastClick = () => {};
+  // Handler for forecasting raw materials via AIVA AI Assistant
+  const handleForecastClick = () => setIsAskAivaOpen(true);
 
   // Filter crafts based on live search query (matches name or craftSpecs)
   const filteredCrafts = crafts.filter((craft) => {
@@ -576,7 +578,7 @@ export default function DashboardPage({ user }) {
       return;
     }
     if (tabId === 'assistant') {
-      // Custom AI Assistant will be connected later
+      setIsAskAivaOpen(true);
       return;
     }
     setActiveTab(tabId);
@@ -656,7 +658,7 @@ export default function DashboardPage({ user }) {
                 <ActionButtons
                   t={t}
                   onOpenVirtualStudio={() => setIsVirtualStudioOpen(true)}
-                  onAskAiva={() => {}}
+                  onAskAiva={() => setIsAskAivaOpen(true)}
                 />
               </div>
             </div>
@@ -839,6 +841,12 @@ export default function DashboardPage({ user }) {
       <VirtualStudioModal
         isOpen={isVirtualStudioOpen}
         onClose={() => setIsVirtualStudioOpen(false)}
+      />
+
+      <AskAivaModal
+        isOpen={isAskAivaOpen}
+        onClose={() => setIsAskAivaOpen(false)}
+        user={user}
       />
 
       <StarredProductsModal

@@ -11,6 +11,7 @@ const supportRoutes = require('./routes/support');
 const uploadRoutes = require('./routes/upload');
 const verificationRoutes = require('./routes/verification');
 const notificationRoutes = require('./routes/notifications');
+const aiRoutes = require('./routes/ai');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -33,6 +34,7 @@ app.use('/api/support', supportRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/verification', verificationRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/ai', aiRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
