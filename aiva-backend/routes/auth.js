@@ -97,7 +97,14 @@ router.post('/signin', async (req, res) => {
       return res.status(401).json({ message: 'Invalid email or password.' });
     }
 
-    // 3. Compare password with hashed password in MongoDB
+    // 3. Guard Google-only accounts that have no password set
+    if (!user.password) {
+      return res.status(401).json({
+        message: 'This account uses Google Sign-In. Please click "Continue with Google".',
+      });
+    }
+
+    // 4. Compare password with hashed password in MongoDB
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return res.status(401).json({ message: 'Invalid email or password.' });

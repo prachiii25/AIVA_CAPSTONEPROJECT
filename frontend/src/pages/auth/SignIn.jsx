@@ -142,6 +142,7 @@ export default function SignIn() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Sign in failed.');
+      sessionStorage.removeItem('aiva_demo_seller');
       setDone(true);
       setTimeout(() => navigate('/seller/dashboard'), 1000);
     } catch (err) {

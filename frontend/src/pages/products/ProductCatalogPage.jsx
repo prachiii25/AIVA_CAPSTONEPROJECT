@@ -12,6 +12,7 @@ import Toast from '../../components/products/Toast';
 import BottomNav from '../../components/BottomNav';
 import Navbar from '../../components/Navbar';
 import StarredProductsModal from '../../components/StarredProductsModal';
+import AskAivaModal from '../../components/AskAivaModal';
 import SiteFooter from '../../components/SiteFooter';
 import { translations } from '../../translations';
 
@@ -28,6 +29,7 @@ import {
 export default function ProductCatalogPage({ user }) {
   const navigate = useNavigate();
   const [isStarredModalOpen, setIsStarredModalOpen] = useState(false);
+  const [isAskAivaOpen, setIsAskAivaOpen] = useState(false);
 
   const savedLang = (() => {
     try {
@@ -275,6 +277,8 @@ export default function ProductCatalogPage({ user }) {
         onNavigate={(tabId) => {
           if (tabId === 'dashboard' || tabId === 'settings') {
             navigate('/seller/dashboard');
+          } else if (tabId === 'assistant') {
+            setIsAskAivaOpen(true);
           }
         }}
         onLogout={handleLogout}
@@ -471,6 +475,12 @@ export default function ProductCatalogPage({ user }) {
         onToggleStar={handleToggleFavorite}
       />
 
+      <AskAivaModal
+        isOpen={isAskAivaOpen}
+        onClose={() => setIsAskAivaOpen(false)}
+        user={user}
+      />
+
       {/* Site Footer */}
       <SiteFooter
         t={t}
@@ -487,8 +497,10 @@ export default function ProductCatalogPage({ user }) {
         t={t}
         activeTab="products"
         onSelectTab={(tabId) => {
-          if (tabId === 'dashboard') {
+          if (tabId === 'dashboard' || tabId === 'settings') {
             navigate('/seller/dashboard');
+          } else if (tabId === 'assistant') {
+            setIsAskAivaOpen(true);
           }
         }}
       />

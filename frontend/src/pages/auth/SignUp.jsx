@@ -186,6 +186,7 @@ export default function SignUp() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Registration failed.');
+      sessionStorage.removeItem('aiva_demo_seller');
       setDone(true);
       setTimeout(() => navigate('/seller/dashboard'), 1200);
     } catch (err) { setApiErr(err.message); }
