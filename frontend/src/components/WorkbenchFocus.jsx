@@ -59,7 +59,7 @@ function ProductCard({ t, craft, syncingId, onSync, onToggleStar, onAddPhotos })
   };
 
   return (
-    <article className="group bg-white rounded-2xl overflow-hidden border border-artisan-border shadow-warm hover:shadow-warm-md hover:border-secondary/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+    <article className="group bg-[#FDFBF7] rounded-2xl overflow-hidden border border-[#EAE0D0] shadow-[0_4px_16px_rgba(140,88,48,0.05)] hover:shadow-warm-md hover:border-secondary/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
       <div>
         {/* Scrollable Multi-Image Container (4:3 aspect ratio matching Products page) */}
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-artisan-surface">
@@ -254,14 +254,17 @@ export default function WorkbenchFocus({
     <div className="space-y-3 sm:space-y-4">
       
       {/* Section Header */}
-      <div className="flex items-center justify-between">
-        <h3 className="text-xl sm:text-2xl font-serif font-semibold text-[#1F2429]">
-          {t.productOverview || 'Product Overview'}
-        </h3>
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3 flex-1 min-w-0">
+          <h3 className="text-xl sm:text-2xl font-serif font-semibold text-[#1F2429] whitespace-nowrap">
+            {t.productOverview || 'Product Overview'}
+          </h3>
+          <div className="hidden sm:block h-px bg-[#E6DFD3] flex-1 max-w-[140px]" />
+        </div>
 
         <button
           onClick={onOpenAllItems}
-          className="text-xs sm:text-sm font-medium text-[#7B776F] hover:text-[#A8422B] transition-colors flex items-center gap-1"
+          className="text-xs sm:text-sm font-medium text-[#7B776F] hover:text-[#A8422B] transition-colors flex items-center gap-1 whitespace-nowrap shrink-0"
         >
           <span>{t.allItems || 'All 24 items'}</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -274,7 +277,7 @@ export default function WorkbenchFocus({
           No matching products found. Try clearing your search.
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {items.map((craft) => (
             <ProductCard
               key={craft.id}

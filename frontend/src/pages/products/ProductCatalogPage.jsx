@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Plus, RefreshCw } from 'lucide-react';
+import { Plus, RefreshCw, Sparkles } from 'lucide-react';
 
 import { useNavigate } from 'react-router-dom';
 import SearchBar from '../../components/products/SearchBar';
@@ -284,39 +284,53 @@ export default function ProductCatalogPage({ user }) {
         onLogout={handleLogout}
       />
 
-      {/* Main Container: Mobile-first 390px, responsive up to 7xl desktop */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-6 sm:space-y-8">
+      {/* Main Container: Responsive up to 5xl matching Dashboard */}
+      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-6">
         
-        {/* 2. Page Header: Title, Subtitle, and Terracotta "+ Add Product" CTA */}
+        {/* 2. Page Header: Editorial Title, Subtitle, and Action Pills */}
         <section aria-label="Catalog Title and Action" className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="font-serif font-bold text-2xl sm:text-4xl text-primary tracking-tight">
+            <div className="flex items-center gap-2.5">
+              <h1 className="font-serif font-medium text-3xl sm:text-4xl text-[#1F2429] tracking-tight">
                 Products
               </h1>
-              <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary-50 text-secondary border border-secondary/20">
+              <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-[#E8F4EA] text-[#2D6A4F] border border-[#CDE6D1]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2D6A4F]" />
                 Live Inventory
               </span>
             </div>
+            <p className="text-sm text-[#6F6B63] mt-1">
+              Manage your handcrafted catalog, pricing, and batch inventory.
+            </p>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Quick reset mock data button for testing & review */}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            {/* Ask AIVA quick pill */}
+            <button
+              type="button"
+              onClick={() => setIsAskAivaOpen(true)}
+              className="min-h-touch px-3.5 py-2 rounded-full bg-[#F7F1E8] hover:bg-[#EFE6D9] text-[#2B2623] border border-[#E5DCCF] text-xs font-semibold flex items-center gap-1.5 transition-colors"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#B54624]" />
+              <span>Ask AIVA</span>
+            </button>
+
+            {/* Quick refresh button */}
             <button
               type="button"
               onClick={handleResetData}
               title="Refresh product catalog"
-              className="min-h-touch px-4 py-2 rounded-full bg-white hover:bg-[#FAF7F2] text-[#7B776F] border border-[#EFE9DE] text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
+              className="min-h-touch px-3.5 py-2 rounded-full bg-white hover:bg-[#FAF7F2] text-[#7B776F] border border-[#EFE9DE] text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span className="hidden md:inline">Refresh</span>
             </button>
 
-            {/* "+ Add Product" CTA matching Dashboard pill button */}
+            {/* "+ Add Product" CTA */}
             <button
               type="button"
               onClick={handleAddClick}
-              className="flex-1 sm:flex-none min-h-touch px-6 py-2.5 rounded-full bg-[#A8422B] hover:bg-[#8E341F] text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 active:scale-95 transition-all hover:-translate-y-0.5 hover:shadow-md"
+              className="flex-1 sm:flex-none min-h-touch px-5 py-2.5 rounded-full bg-[#B54624] hover:bg-[#9C3A1C] text-white font-semibold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 active:scale-95 transition-all hover:-translate-y-0.5 hover:shadow-md"
               aria-label="Add new craft product"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />

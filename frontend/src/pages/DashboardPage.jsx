@@ -20,6 +20,26 @@ import SiteFooter from '../components/SiteFooter';
 import { LANGUAGES, translations } from '../translations';
 
 /**
+ * Featured 4th product for Product Overview (appended only if not already present)
+ */
+const TERRACOTTA_VASE_PRODUCT = {
+  id: 'featured-terracotta-vase',
+  name: 'Handcrafted Terracotta Flower Vase',
+  craftSpecs: 'Hand-thrown Terracotta • Home Decor',
+  category: 'Home Decor',
+  description:
+    'A beautiful handmade terracotta vase featuring traditional artisan craftsmanship.',
+  price: 550,
+  stockCount: 10,
+  isLowStock: false,
+  soldCount: 0,
+  imageUrl: '/images/terracotta-vase.jpg',
+  images: ['/images/terracotta-vase.jpg'],
+  hasSync: false,
+  isStarred: false,
+};
+
+/**
  * DashboardPage Component
  * Main Seller Dashboard view (protected by JWT authentication).
  */
@@ -150,22 +170,26 @@ export default function DashboardPage({ user }) {
         const data = await res.json();
 
         if (Array.isArray(data.products) && data.products.length > 0) {
-          setCrafts(
-            data.products.map((p) => ({
-              id: p._id,
-              name: p.name,
-              craftSpecs: p.craftSpecs,
-              category: p.category || 'Ceramics',
-              price: p.price,
-              stockCount: p.stockCount,
-              isLowStock: p.stockCount <= 2,
-              soldCount: p.soldCount,
-              imageUrl: p.images?.[0] || '/images/speckled-mug.jpg',
-              images: p.images?.length ? p.images : ['/images/speckled-mug.jpg'],
-              hasSync: false,
-              isStarred: p.isStarred,
-            }))
+          const mappedProducts = data.products.map((p) => ({
+            id: p._id,
+            name: p.name,
+            craftSpecs: p.craftSpecs,
+            category: p.category || 'Ceramics',
+            description: p.description || '',
+            price: p.price,
+            stockCount: p.stockCount,
+            isLowStock: p.stockCount <= 2,
+            soldCount: p.soldCount,
+            imageUrl: p.images?.[0] || '/images/speckled-mug.jpg',
+            images: p.images?.length ? p.images : ['/images/speckled-mug.jpg'],
+            hasSync: false,
+            isStarred: p.isStarred,
+          }));
+
+          const hasVase = mappedProducts.some(
+            (p) => p.name?.toLowerCase() === TERRACOTTA_VASE_PRODUCT.name.toLowerCase()
           );
+          setCrafts(hasVase ? mappedProducts : [...mappedProducts, TERRACOTTA_VASE_PRODUCT]);
         }
 
         if (Array.isArray(data.reviews)) {
@@ -360,14 +384,34 @@ export default function DashboardPage({ user }) {
         hasSync: false,
         isStarred: false,
       },
+      {
+        id: 3,
+        name: 'Embroidered Seagrass Tote',
+        craftSpecs: 'Handwoven Seagrass • Floral Motif',
+        category: 'Woven Goods',
+        price: 78.0,
+        stockCount: 6,
+        isLowStock: false,
+        soldCount: 9,
+        imageUrl: '/images/seagrass-basket.jpg',
+        images: ['/images/seagrass-basket.jpg'],
+        hasSync: false,
+        isStarred: false,
+      },
+      TERRACOTTA_VASE_PRODUCT,
     ]);
 
-    if (!isDemoMode) return baseCrafts;
+    const hasVaseInBase = baseCrafts.some(
+      (c) => c.name?.toLowerCase() === TERRACOTTA_VASE_PRODUCT.name.toLowerCase()
+    );
+    const withVase = hasVaseInBase ? baseCrafts : [...baseCrafts, TERRACOTTA_VASE_PRODUCT];
+
+    if (!isDemoMode) return withVase;
 
     // Sync starred status with Products page catalog ('aiva_artisan_products_v3')
     const catalogProducts = loadDemoData('aiva_artisan_products_v3', []);
-    if (!Array.isArray(catalogProducts) || catalogProducts.length === 0) return baseCrafts;
-    return baseCrafts.map((c) => {
+    if (!Array.isArray(catalogProducts) || catalogProducts.length === 0) return withVase;
+    return withVase.map((c) => {
       const match = catalogProducts.find(
         (p) => p.name?.toLowerCase() === c.name?.toLowerCase()
       );
@@ -640,26 +684,74 @@ export default function DashboardPage({ user }) {
       )}
 
       {/* 3. MAIN DASHBOARD CONTENT AREA */}
-      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-8">
-        
+      <main className="relative flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-7">
+        {/* Subtle left-margin botanical leaf watermark */}
+        <svg
+          width="90"
+          height="150"
+          viewBox="0 0 90 150"
+          fill="none"
+          aria-hidden="true"
+          className="hidden xl:block fixed left-0 top-[360px] text-[#E6DCD0]/70 pointer-events-none"
+        >
+          <path
+            d="M0 130C22 105 34 78 48 38M18 104C36 98 52 100 66 108M28 78C46 70 62 72 74 78M38 54C52 46 64 46 74 50"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+        </svg>
+
         {/* Conditional rendering based on bottom navigation tab */}
         {activeTab === 'dashboard' && (
           <>
-            {/* Top-right Batch Status Pill + Side-by-Side Hero Row */}
-            <div className="space-y-2 pt-1">
-              <div className="flex justify-end">
-                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-medium bg-[#F3EDE2] text-[#6F6B63] border border-[#E8DFD0]">
-                  {t.batchOpen || 'Batch #48 – Ongoing'}
-                </span>
-              </div>
+            {/* Editorial Hero Section with Greeting, Stacked CTAs & Right Ceramic Arch */}
+            <div className="relative overflow-hidden rounded-3xl pt-2 pb-1">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-4 z-10 py-2">
+                  <HeaderGreeting t={t} />
+                  <ActionButtons
+                    t={t}
+                    onOpenVirtualStudio={() => setIsVirtualStudioOpen(true)}
+                    onAskAiva={() => setIsAskAivaOpen(true)}
+                  />
+                </div>
 
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <HeaderGreeting t={t} />
-                <ActionButtons
-                  t={t}
-                  onOpenVirtualStudio={() => setIsVirtualStudioOpen(true)}
-                  onAskAiva={() => setIsAskAivaOpen(true)}
-                />
+                {/* Right Editorial Botanical + Ceramic Arch Accent (Desktop/Tablet) */}
+                <div className="hidden md:flex items-end justify-end relative shrink-0 -mb-4">
+                  {/* Soft warm oval backdrop */}
+                  <div className="absolute right-24 bottom-0 w-56 h-36 rounded-full bg-[#F3ECE1]/70 blur-xl pointer-events-none" />
+
+                  {/* Subtle botanical leaf silhouette */}
+                  <svg
+                    width="140"
+                    height="150"
+                    viewBox="0 0 140 150"
+                    fill="none"
+                    aria-hidden="true"
+                    className="relative z-10 text-[#DFD3C3] -mr-10 pointer-events-none"
+                  >
+                    <path
+                      d="M100 145C84 102 72 62 28 20M78 104C56 100 40 104 26 112M68 78C44 70 28 70 16 76M56 52C42 42 32 30 28 16M82 84C98 70 112 62 128 60"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+
+                  {/* Rounded arch ceramic mug photo */}
+                  <div className="relative z-10 w-72 h-40 rounded-l-full rounded-r-2xl overflow-hidden border border-[#EAE1D4] shadow-sm bg-[#F3ECE1]">
+                    <img
+                      src="/images/speckled-mug.jpg"
+                      alt="Handcrafted ceramic mug"
+                      className="w-full h-full object-cover object-center"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2]/55 via-transparent to-transparent" />
+                    <span className="absolute top-2.5 right-2.5 inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium bg-white/85 backdrop-blur-sm text-[#5C5852] border border-[#E8DFD0]">
+                      {t.batchOpen || 'Batch #48 – Ongoing'}
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
 
